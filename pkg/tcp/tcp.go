@@ -141,12 +141,7 @@ func (c *Conn) createPacket(sender, receiver *Peer, payload []byte) {
 	}
 
 	// append packet to the list of all packets
-	packets := make([][]byte, len(c.Packets)+1)
-	for i, p := range c.Packets {
-		packets[i] = p
-	}
-	packets[len(packets)-1] = buf.Bytes()
-	c.Packets = packets
+	c.Packets = append(c.Packets, buf.Bytes())
 }
 
 // Connect creates the packets of the three way handshake between the peers of
