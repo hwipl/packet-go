@@ -1,3 +1,4 @@
+// Package tcp contains TCP code.
 package tcp
 
 import (
@@ -117,7 +118,8 @@ func (c *Conn) createPacket(sender, receiver *Peer, payload []byte) {
 		Ack:     sender.Ack,
 		Window:  64000,
 	}
-	tcp.SetNetworkLayerForChecksum(&ip)
+	// TODO: return error?
+	_ = tcp.SetNetworkLayerForChecksum(&ip)
 
 	// add tcp options if present
 	if sender.Options != nil {
